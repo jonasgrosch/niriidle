@@ -1,14 +1,16 @@
 [Unit]
-Description=Hyprland's idle daemon
-Documentation=https://wiki.hyprland.org/Hypr-Ecosystem/hypridle
+Description=Wayland idle daemon (niriidle)
 PartOf=graphical-session.target
 After=graphical-session.target
 ConditionEnvironment=WAYLAND_DISPLAY
 
 [Service]
 Type=simple
-ExecStart=@CMAKE_INSTALL_PREFIX@/bin/hypridle
+ExecStart=%h/.cargo/bin/niriidle
 Restart=on-failure
+Environment=RUST_LOG=info
 
 [Install]
 WantedBy=graphical-session.target
+
+

@@ -1,5 +1,5 @@
-# hypridle
-Hyprland's idle daemon
+# niriidle
+Wayland idle daemon (Niri-first)
 
 ## Features
  - based on the `ext-idle-notify-v1` wayland protocol
@@ -8,17 +8,16 @@ Hyprland's idle daemon
 
 ## Configuration
 
-Configuration is done via `~/.config/hypr/hypridle.conf` in the standard
-hyprland syntax.
+Configuration is done via `~/.config/niriidle/config.kdl` in KDL.
 
 ```ini
 general {
-    lock_cmd = notify-send "lock!"          # dbus/sysd lock command (loginctl lock-session)
-    unlock_cmd = notify-send "unlock!"      # same as above, but unlock
-    before_sleep_cmd = notify-send "Zzz"    # command ran before sleep
-    after_sleep_cmd = notify-send "Awake!"  # command ran after sleep
-    ignore_dbus_inhibit = false             # whether to ignore dbus-sent idle-inhibit requests (used by e.g. firefox or steam)
-    ignore_systemd_inhibit = false          # whether to ignore systemd-inhibit --what=idle inhibitors
+    lock_cmd = notify-send "lock!"
+    unlock_cmd = notify-send "unlock!"
+    before_sleep_cmd = notify-send "Zzz"
+    after_sleep_cmd = notify-send "Awake!"
+    ignore_dbus_inhibit = false
+    ignore_systemd_inhibit = false
 }
 
 listener {
@@ -56,19 +55,17 @@ sudo cmake --install build
 
 Hypridle should ideally be launched after logging in. This can be done by your compositor or by systemd.
 For example, for Hyprland, use the following in your `hyprland.conf`.
-```hyprlang
-exec-once = hypridle
-```
+Add `niriidle` to your session startup, or enable the user service.
 If, instead, you want to have systemd do this for you, you'll just need to enable the service using
 ```sh
-systemctl --user enable --now hypridle.service
+systemctl --user enable --now niriidle.service
 ```
 
 ## Flags
 
 ```
 -c <config_path>, --config <config_path>: specify a config path, by default
-                                          set to ${XDG_CONFIG_HOME}/hypr/hypridle.conf
+                                          set to ${XDG_CONFIG_HOME}/niriidle/config.kdl
 -q, --quiet
 -v, --verbose
 ```

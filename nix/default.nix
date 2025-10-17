@@ -1,46 +1,28 @@
-{
-  cmake,
-  hyprland-protocols,
-  hyprlang,
-  hyprutils,
-  hyprwayland-scanner,
-  lib,
-  pkg-config,
-  sdbus-cpp,
-  stdenv,
-  systemd,
-  wayland,
-  wayland-protocols,
-  wayland-scanner,
-  version ? "git",
-}:
-stdenv.mkDerivation {
-  pname = "hypridle";
+{ lib, rustPlatform, pkg-config, systemd, wayland, wayland-protocols, version ? "git" }:
+rustPlatform.buildRustPackage {
+  pname = "niriidle";
   inherit version;
   src = ../.;
 
-  nativeBuildInputs = [
-    cmake
-    hyprwayland-scanner
-    pkg-config
-    wayland-scanner
-  ];
+  cargoLock = {
+    lockFile = ../Cargo.lock;
+  };
 
-  buildInputs = [
-    hyprland-protocols
-    hyprlang
-    hyprutils
-    sdbus-cpp
-    systemd
-    wayland
-    wayland-protocols
-  ];
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ systemd wayland wayland-protocols ];
+
+  postInstall = ''
+    mkdir -p $out/lib/systemd/user
+    cp ${../systemd/hypridle.service} $out/lib/systemd/user/niriidle.service
+    mkdir -p $out/share/hypr
+    cp ${../assets/example.conf} $out/share/niriidle/config.kdl || true
+  '';
 
   meta = {
-    homepage = "https://github.com/hyprwm/hypridle";
-    description = "An idle management daemon for Hyprland";
+    homepage = "https://github.com/hyprwm/niriidle";
+    description = "An idle management daemon for Wayland (Niri-first)";
     license = lib.licenses.bsd3;
     platforms = lib.platforms.linux;
-    mainProgram = "hypridle";
+    mainProgram = "niriidle";
   };
 }

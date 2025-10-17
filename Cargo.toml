@@ -1,0 +1,44 @@
+[package]
+name = "niriidle"
+version = "0.1.0"
+edition = "2021"
+description = "An idle management daemon for Wayland (Niri-first)."
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "1.0"
+
+# CLI & logging
+clap = { version = "4.5", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Config (KDL)
+knuffel = "3"
+
+# Event loop & concurrency
+calloop = "0.12"
+crossbeam-channel = "0.5"
+once_cell = "1.19"
+
+# Wayland stack (SCTK optional later; start with wayland-client)
+wayland-client = "0.31"
+calloop-wayland-source = "0.2"
+
+# D-Bus
+zbus = { version = "3", default-features = false, features = ["blocking", "async-io"] }
+zbus_names = "3"
+zbus_macros = "3"
+
+# OS helpers (currently unused; add when needed)
+
+[build-dependencies]
+wayland-scanner = "0.31"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+
+
